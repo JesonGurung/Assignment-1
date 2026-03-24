@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Demo - Jeson Gurung</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; }
+        h1 { text-align: center; color: #007bff; }
+        .box { background: white; padding: 25px; margin: 20px auto; max-width: 420px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        /* Perfectly symmetrical calculator */
+        .calculator { margin: 20px auto; }
+        .calc-display { 
+            width: 100%; 
+            font-size: 28px; 
+            padding: 15px; 
+            text-align: right; 
+            margin-bottom: 15px; 
+            border-radius: 8px; 
+            background: #f0f0f0; 
+        }
+        
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);  /* 4 equal columns */
+            gap: 8px;  /* equal spacing between all buttons */
+        }
+        
+        .calc-grid button {
+            width: 100%;           /* all buttons same width */
+            height: 70px;          /* all buttons same height - perfectly square */
+            font-size: 20px;
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Numbers = light blue */
+        .calc-grid button.number { background: #e6f0ff; color: #007bff; }
+        
+        /* Operators = orange */
+        .calc-grid button.operator { background: #ffe6cc; color: #ff8800; }
+        
+        /* Clear & Equals = different but same size */
+        .calc-grid button.clear { background: #ffe6e6; color: #d63031; }
+        .calc-grid button.equals { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Interactive Demo</h1>
+    <p style="text-align:center;">By Jeson Gurung - 1st Year Bachelor</p>
+
+    <!-- Counter -->
+    <div class="box">
+        <h3>1. Simple Counter</h3>
+        <h2 id="count" class="text-center">0</h2>
+        <div class="text-center">
+            <button onclick="increase()" class="btn btn-success">+1</button>
+            <button onclick="decrease()" class="btn btn-danger">-1</button>
+            <button onclick="reset()" class="btn btn-secondary">Reset</button>
+        </div>
+    </div>
+
+    <!-- PERFECTLY SYMMETRICAL CALCULATOR -->
+    <div class="box">
+        <h3>2. Simple Calculator (0 to 9)</h3>
+        
+        <input type="text" id="display" class="calc-display" value="0" readonly>
+        
+        <div class="calc-grid">
+            <!-- Row 1 -->
+            <button onclick="addNumber('7')" class="number">7</button>
+            <button onclick="addNumber('8')" class="number">8</button>
+            <button onclick="addNumber('9')" class="number">9</button>
+            <button onclick="setOperator('/')" class="operator">/</button>
+            
+            <!-- Row 2 -->
+            <button onclick="addNumber('4')" class="number">4</button>
+            <button onclick="addNumber('5')" class="number">5</button>
+            <button onclick="addNumber('6')" class="number">6</button>
+            <button onclick="setOperator('*')" class="operator">×</button>
+            
+            <!-- Row 3 -->
+            <button onclick="addNumber('1')" class="number">1</button>
+            <button onclick="addNumber('2')" class="number">2</button>
+            <button onclick="addNumber('3')" class="number">3</button>
+            <button onclick="setOperator('-')" class="operator">-</button>
+            
+            <!-- Row 4 -->
+            <button onclick="addNumber('0')" class="number">0</button>
+            <button onclick="clearAll()" class="clear">Clear</button>
+            <button onclick="calculateResult()" class="equals">=</button>
+            <button onclick="setOperator('+')" class="operator">+</button>
+        </div>
+    </div>
+
+    <!-- To-Do List -->
+    <div class="box">
+        <h3>3. My To-Do List</h3>
+        <input type="text" id="task" placeholder="Write a task..." class="form-control mb-2">
+        <button onclick="addNewTask()" class="btn btn-primary">Add Task</button>
+        <ul id="tasks" class="list-group mt-3"></ul>
+    </div>
+
+    <script>
+        // COUNTER
+        let number = 0;
+        function increase() { number = number + 1; document.getElementById("count").innerHTML = number; }
+        function decrease() { number = number - 1; document.getElementById("count").innerHTML = number; }
+        function reset() { number = 0; document.getElementById("count").innerHTML = number; }
+
+        // SIMPLE CALCULATOR
+        let firstNumber = "";
+        let operator = "";
+        
+        function addNumber(num) {
+            let display = document.getElementById("display");
+            if (display.value === "0") {
+                display.value = num;
+            } else {
+                display.value = display.value + num;
+            }
+        }
+        
+        function setOperator(op) {
+            firstNumber = document.getElementById("display").value;
+            operator = op;
+            document.getElementById("display").value = "";
+        }
+        
+        function calculateResult() {
+            let secondNumber = document.getElementById("display").value;
+            let result;
+            if (operator === "+") result = Number(firstNumber) + Number(secondNumber);
+            if (operator === "-") result = Number(firstNumber) - Number(secondNumber);
+            if (operator === "*") result = Number(firstNumber) * Number(secondNumber);
+            if (operator === "/") result = Number(firstNumber) / Number(secondNumber);
+            document.getElementById("display").value = result;
+        }
+        
+        function clearAll() {
+            document.getElementById("display").value = "0";
+        }
+
+        // TO-DO LIST
+        function addNewTask() {
+            let taskText = document.getElementById("task").value;
+            if (taskText === "") return;
+            let listItem = document.createElement("li");
+            listItem.className = "list-group-item d-flex justify-content-between";
+            listItem.innerHTML = taskText + ' <button onclick="this.parentElement.remove()" class="btn btn-sm btn-danger">Delete</button>';
+            document.getElementById("tasks").appendChild(listItem);
+            document.getElementById("task").value = "";
+        }
+    </script>
+
+    <footer style="text-align:center; margin-top:30px; color:#666;">
+        <p>&copy; 2026 Jeson Gurung • CET138 JavaScript Demo</p>
+    </footer>
+</body>
+</html>
